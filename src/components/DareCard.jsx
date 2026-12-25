@@ -1,81 +1,98 @@
+export default function DareCard({ item, dare, mode = "dare" }) {
+  const cardItem = item ?? dare;
 
+  if (!cardItem) return null;
 
+  const isHobby = mode === "hobby";
+  const isFun = mode === "fun";
 
-import { useEffect, useState } from "react";
-
-export default function DareCard({ dare }) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setVisible(false);
-
-    const timer = setTimeout(() => {
-      setVisible(true);
-    }, 30);
-
-    return () => clearTimeout(timer);
-  }, [dare]);
-
-  if (!dare) return null;
+  const icon = isHobby ? "⏱" : isFun ? "⚡" : "✦";
+  const badgeText = isHobby
+    ? `${cardItem.category} • 10 Min`
+    : isFun
+      ? `${cardItem.vibe} • Fun Mode`
+      : null;
+  const footerText = isHobby
+    ? "Start in 10 minutes."
+    : isFun
+      ? "Have fun with it."
+      : "Do it.";
 
   return (
-    <div
-      className={`
-        w-full
-        max-w-2xl
-        ${visible ? "animate-dare-enter" : "opacity-0"}
-      `}
-    >
+    <div className="w-full max-w-2xl animate-dare-enter">
       <div className="card-float relative">
+        {/* Live pulsing red & white ambient glow */}
+        <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-red-600/35 via-white/10 to-red-900/30 blur-2xl animate-pulse-glow" />
 
-        {/* Decorative glow */}
-        <div className="pointer-events-none absolute -inset-4 rounded-[2.5rem] bg-neutral-200/50 blur-2xl" />
-
-        {/* Card */}
+        {/* Glassmorphic Card */}
         <div
           className="
             relative
             overflow-hidden
             rounded-4xl
             border
-            border-neutral-200
-            bg-white
-            px-7
-            py-10
-            shadow-[0_25px_80px_rgba(0,0,0,0.10)]
+            border-white/20
+            bg-white/[0.08]
+            px-5
+            py-8
+            shadow-[0_25px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.2)]
+            backdrop-blur-2xl
             sm:px-12
             sm:py-14
           "
         >
-          {/* Small decorative circle */}
+          {/* Glass highlight sheen */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+
+          {/* Live rotating subtle orbital ring */}
           <div
             className="
+              pointer-events-none
               absolute
-              -right-8
-              -top-8
-              h-24
-              w-24
+              -right-14
+              -top-14
+              h-40
+              w-40
               rounded-full
-              bg-neutral-100
+              border
+              border-dashed
+              border-red-500/25
+              animate-orbit-slow
             "
           />
 
-          {/* Another decorative circle */}
+          {/* Small decorative red orb */}
           <div
             className="
+              pointer-events-none
               absolute
-              -bottom-10
-              -left-10
+              -right-8
+              -top-8
               h-28
               w-28
               rounded-full
+              bg-red-600/20
+              blur-md
+            "
+          />
+
+          {/* Another decorative ring */}
+          <div
+            className="
+              pointer-events-none
+              absolute
+              -bottom-10
+              -left-10
+              h-32
+              w-32
+              rounded-full
               border
-              border-neutral-100
+              border-white/10
             "
           />
 
           <div className="relative">
-            <div className="mb-8 flex justify-center">
+            <div className="mb-7 flex flex-wrap items-center justify-center gap-3">
               <span
                 className="
                   inline-flex
@@ -84,32 +101,73 @@ export default function DareCard({ dare }) {
                   items-center
                   justify-center
                   rounded-full
-                  bg-neutral-950
+                  border
+                  border-red-400/40
+                  bg-red-600
                   text-sm
                   text-white
+                  shadow-[0_0_20px_rgba(220,38,38,0.55)]
                 "
               >
-                ✦
+                {icon}
               </span>
+
+              {badgeText && (
+                <span
+                  className="
+                    rounded-full
+                    border
+                    border-white/15
+                    bg-black/40
+                    px-3.5
+                    py-1
+                    text-[11px]
+                    font-semibold
+                    uppercase
+                    tracking-[0.2em]
+                    text-red-400
+                  "
+                >
+                  {badgeText}
+                </span>
+              )}
             </div>
+
+            {(isHobby || isFun) && cardItem.title && (
+              <h3
+                className="
+                  mb-3
+                  text-center
+                  text-lg
+                  font-bold
+                  uppercase
+                  tracking-[0.12em]
+                  text-red-400
+                  sm:text-xl
+                "
+              >
+                {cardItem.title}
+              </h3>
+            )}
 
             <p
               className="
                 text-center
-                text-2xl
+                text-xl
                 font-medium
-                leading-[1.15]
+                leading-[1.25]
                 tracking-tight
-                text-neutral-950
+                text-white
                 sm:text-4xl
+                sm:leading-[1.2]
               "
             >
-              {dare.text}
+              {cardItem.text}
             </p>
 
             <div className="mt-8 flex justify-center">
-              <span className="text-xs font-medium uppercase tracking-[0.25em] text-neutral-300">
-                Do it.
+              <span className="text-xs font-medium uppercase tracking-[0.25em] text-white/40">
+                {footerText}
               </span>
             </div>
           </div>

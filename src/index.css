@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 html {
-  background: #fafafa;
+  background: #060608;
+  color: #ffffff;
 }
 
 body {
@@ -153,6 +154,88 @@ button {
 
 .card-float {
   animation: card-float 5s ease-in-out infinite;
+}
+
+
+/* --------------------------------
+   Live ambient & interactive animations
+-------------------------------- */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4.5s ease-in-out infinite;
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate3d(35px, -25px, 0) scale(1.08);
+  }
+
+  66% {
+    transform: translate3d(-25px, 20px, 0) scale(0.96);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 12s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 18s linear infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-10px);
+  }
+
+  40% {
+    transform: translateX(10px);
+  }
+
+  60% {
+    transform: translateX(-6px);
+  }
+
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-shake {
+  animation: shake 380ms ease-in-out;
 }
 
 
